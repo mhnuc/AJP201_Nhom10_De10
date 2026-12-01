@@ -1,0 +1,24 @@
+# Compiled class files and build output
+bin/
+out/
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Eclipse metadata
+.classpath
+.project
+.settings/
+.metadata/
+
+# IntelliJ IDEA / VS Code
+.idea/
+*.iml
+.vscode/
+
+# OS / temporary files
+.DS_Store
+Thumbs.db
+*.log
