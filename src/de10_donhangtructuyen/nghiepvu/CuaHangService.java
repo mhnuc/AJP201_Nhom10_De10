@@ -12,6 +12,10 @@ import de10_donhangtructuyen.model.SanPham;
 import de10_donhangtructuyen.model.TheTinDung;
 import de10_donhangtructuyen.model.TienMat;
 import de10_donhangtructuyen.model.TrangThaiDon;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -20,10 +24,12 @@ import java.util.concurrent.ConcurrentHashMap;
 public class CuaHangService {
     private final KhoDuLieu khoDuLieu;
     private final ConcurrentHashMap<String, GioHang> gioHangTheoKhach;
+    private int boDemDon;
 
     public CuaHangService(KhoDuLieu khoDuLieu) {
         this.khoDuLieu = Objects.requireNonNull(khoDuLieu, "Kho du lieu khong duoc null");
         this.gioHangTheoKhach = new ConcurrentHashMap<>();
+        this.boDemDon = 0;
     }
 
     public void themVaoGio(String maKhach, String maSp, int soLuong) throws DonHangException {
@@ -117,7 +123,70 @@ public class CuaHangService {
 
     public DonHang datDon(String maKhach, String maGiam, PhuongThucThanhToan thanhToan)
             throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+        String khachChuan = kiemTraMa(maKhach, "Ma khach hang khong duoc rong");
+        GioHang gio = gioHangTheoKhach.get(khachChuan);
+        if (gio == null) {
+            throw new DonHangException("Khach hang chua co gio hang: " + khachChuan);
+        }
+
+        synchronized (gio) {
+            List<MucGioHang> danhSachMuc = gio.getDanhSachMuc();
+            if (danhSachMuc.isEmpty()) {
+                throw new DonHangException("Gio hang dang rong");
+            }
+
+            double tamTinh = gio.tinhTamTinh();
+            double tongTien = tinhTongSauGiam(tamTinh, maGiam);
+            xacNhanThanhToan(thanhToan, tongTien);
+
+            List<MucGioHang> mucSapXep = new ArrayList<>(danhSachMuc);
+            mucSapXep.sort(Comparator.comparing(MucGioHang::maSp));
+
+            List<SanPham> sanPhams = new ArrayList<>();
+            for (MucGioHang muc : mucSapXep) {
+                SanPham sp = khoDuLieu.timSanPham(muc.maSp())
+                        .orElseThrow(() -> new DonHangException("Khong tim thay san pham: " + muc.maSp()));
+                sanPhams.add(sp);
+            }
+
+            khoaVaTruTon(sanPhams, mucSapXep, 0);
+
+            DonHang donHang = new DonHang(
+                    sinhMaDon(),
+                    khachChuan,
+                    danhSachMuc,
+                    LocalDateTime.now(),
+                    TrangThaiDon.CHO_XAC_NHAN,
+                    thanhToan,
+                    tongTien);
+            khoDuLieu.luuDonHang(donHang);
+            gio.xoaTrang();
+            return donHang;
+        }
+    }
+
+    private void khoaVaTruTon(List<SanPham> sanPhams, List<MucGioHang> mucs, int chiSo)
+            throws DonHangException {
+        if (chiSo == sanPhams.size()) {
+            for (int i = 0; i < sanPhams.size(); i++) {
+                if (sanPhams.get(i).getTonKho() < mucs.get(i).soLuong()) {
+                    throw new DonHangException(
+                            "Ton kho khong du cho san pham: " + sanPhams.get(i).getMaSp());
+                }
+            }
+            for (int i = 0; i < sanPhams.size(); i++) {
+                sanPhams.get(i).truTon(mucs.get(i).soLuong());
+            }
+            return;
+        }
+        synchronized (sanPhams.get(chiSo)) {
+            khoaVaTruTon(sanPhams, mucs, chiSo + 1);
+        }
+    }
+
+    private synchronized String sinhMaDon() {
+        boDemDon++;
+        return "DH-" + boDemDon;
     }
 
     public TrangThaiDon xemTrangThai(String maDon) throws DonHangException {
