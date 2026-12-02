@@ -208,7 +208,16 @@ public class CuaHangService {
         khoDuLieu.luuDonHang(donHienTai.voiTrangThai(trangThaiMoi));
     }
 
-    public void capNhatTrangThaiTuDong() throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+    public synchronized void capNhatTrangThaiTuDong() throws DonHangException {
+        for (DonHang don : khoDuLieu.layTatCaDonHang()) {
+            TrangThaiDon moi = switch (don.trangThai()) {
+                case CHO_XAC_NHAN -> TrangThaiDon.DANG_GIAO;
+                case DANG_GIAO -> TrangThaiDon.DA_GIAO;
+                case DA_GIAO, DA_HUY -> null;
+            };
+            if (moi != null) {
+                chuyenTrangThai(don.maDon(), moi);
+            }
+        }
     }
 }

@@ -38,6 +38,9 @@ public class TcpServer {
 
     public void khoiDong() {
         dangChay = true;
+        if (luongNen != null) {
+            luongNen.batDau();
+        }
         try (ServerSocket ss = new ServerSocket(cong)) {
             this.serverSocket = ss;
             System.out.println("May chu don hang dang lang nghe tai cong " + ss.getLocalPort());
@@ -86,7 +89,8 @@ public class TcpServer {
         kho.themMaGiamGia(new MaGiamGia("GIAM10", 10.0, true));
 
         CuaHangService service = new CuaHangService(kho);
-        TcpServer server = new TcpServer(cong, 20, service, null);
+        LuongNenTrangThai luongNen = new LuongNenTrangThai(service, 10000);
+        TcpServer server = new TcpServer(cong, 20, service, luongNen);
         server.khoiDong();
     }
 }
