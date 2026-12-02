@@ -4,8 +4,14 @@ package de10_donhangtructuyen.model;
 public record TienMat(double soTien) implements PhuongThucThanhToan {
     private static final long serialVersionUID = 1L;
 
+    public TienMat {
+        if (soTien <= 0) {
+            throw new IllegalArgumentException("So tien mat phai lon hon 0");
+        }
+    }
+
     @Override
     public String moTa() {
-        throw new UnsupportedOperationException("Chua cai dat");
+        return "Tien mat: " + soTien;
     }
 }

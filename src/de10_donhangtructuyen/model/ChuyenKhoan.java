@@ -4,8 +4,15 @@ package de10_donhangtructuyen.model;
 public record ChuyenKhoan(String soTaiKhoan) implements PhuongThucThanhToan {
     private static final long serialVersionUID = 1L;
 
+    public ChuyenKhoan {
+        if (soTaiKhoan == null || soTaiKhoan.isBlank()) {
+            throw new IllegalArgumentException("So tai khoan khong duoc rong");
+        }
+        soTaiKhoan = soTaiKhoan.trim();
+    }
+
     @Override
     public String moTa() {
-        throw new UnsupportedOperationException("Chua cai dat");
+        return "Chuyen khoan: " + soTaiKhoan;
     }
 }

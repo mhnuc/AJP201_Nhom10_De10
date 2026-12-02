@@ -4,8 +4,15 @@ package de10_donhangtructuyen.model;
 public record TheTinDung(String soTheCuoi) implements PhuongThucThanhToan {
     private static final long serialVersionUID = 1L;
 
+    public TheTinDung {
+        if (soTheCuoi == null || !soTheCuoi.trim().matches("\\d{4}")) {
+            throw new IllegalArgumentException("So the cuoi phai gom dung 4 chu so");
+        }
+        soTheCuoi = soTheCuoi.trim();
+    }
+
     @Override
     public String moTa() {
-        throw new UnsupportedOperationException("Chua cai dat");
+        return "The tin dung: ****" + soTheCuoi;
     }
 }

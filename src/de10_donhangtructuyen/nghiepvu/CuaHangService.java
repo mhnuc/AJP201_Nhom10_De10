@@ -1,6 +1,7 @@
 package de10_donhangtructuyen.nghiepvu;
 
 import de10_donhangtructuyen.luutru.KhoDuLieu;
+import de10_donhangtructuyen.model.ChuyenKhoan;
 import de10_donhangtructuyen.model.DonHang;
 import de10_donhangtructuyen.model.DonHangException;
 import de10_donhangtructuyen.model.GioHang;
@@ -8,6 +9,8 @@ import de10_donhangtructuyen.model.MaGiamGia;
 import de10_donhangtructuyen.model.MucGioHang;
 import de10_donhangtructuyen.model.PhuongThucThanhToan;
 import de10_donhangtructuyen.model.SanPham;
+import de10_donhangtructuyen.model.TheTinDung;
+import de10_donhangtructuyen.model.TienMat;
 import de10_donhangtructuyen.model.TrangThaiDon;
 import java.util.Objects;
 import java.util.Optional;
@@ -90,6 +93,26 @@ public class CuaHangService {
         return timMaGiamGia(maGiam)
                 .map(m -> m.apDungCho(tamTinh))
                 .orElse(tamTinh);
+    }
+
+    public String xacNhanThanhToan(PhuongThucThanhToan phuongThuc, double soTienCanTra)
+            throws DonHangException {
+        if (phuongThuc == null) {
+            throw new DonHangException("Phuong thuc thanh toan khong duoc null");
+        }
+        if (soTienCanTra <= 0) {
+            throw new DonHangException("So tien can thanh toan phai lon hon 0");
+        }
+        return switch (phuongThuc) {
+            case TienMat tm -> {
+                if (tm.soTien() < soTienCanTra) {
+                    throw new DonHangException("Tien mat khong du de thanh toan");
+                }
+                yield "Tien mat (dua " + tm.soTien() + ", tra " + soTienCanTra + ")";
+            }
+            case ChuyenKhoan ck -> "Chuyen khoan (TK " + ck.soTaiKhoan() + ", tra " + soTienCanTra + ")";
+            case TheTinDung ttd -> "The tin dung (****" + ttd.soTheCuoi() + ", tra " + soTienCanTra + ")";
+        };
     }
 
     public DonHang datDon(String maKhach, String maGiam, PhuongThucThanhToan thanhToan)
