@@ -121,11 +121,22 @@ public class CuaHangService {
     }
 
     public TrangThaiDon xemTrangThai(String maDon) throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+        String maChuan = kiemTraMa(maDon, "Ma don hang khong duoc rong");
+        return khoDuLieu.timDonHang(maChuan)
+                .map(DonHang::trangThai)
+                .orElseThrow(() -> new DonHangException("Khong tim thay don hang: " + maChuan));
     }
 
-    public void chuyenTrangThai(String maDon, TrangThaiDon trangThaiMoi) throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+    public synchronized void chuyenTrangThai(String maDon, TrangThaiDon trangThaiMoi)
+            throws DonHangException {
+        String maChuan = kiemTraMa(maDon, "Ma don hang khong duoc rong");
+        DonHang donHienTai = khoDuLieu.timDonHang(maChuan)
+                .orElseThrow(() -> new DonHangException("Khong tim thay don hang: " + maChuan));
+        if (!donHienTai.trangThai().coTheChuyenSang(trangThaiMoi)) {
+            throw new DonHangException("Khong the chuyen trang thai tu "
+                    + donHienTai.trangThai() + " sang " + trangThaiMoi);
+        }
+        khoDuLieu.luuDonHang(donHienTai.voiTrangThai(trangThaiMoi));
     }
 
     public void capNhatTrangThaiTuDong() throws DonHangException {

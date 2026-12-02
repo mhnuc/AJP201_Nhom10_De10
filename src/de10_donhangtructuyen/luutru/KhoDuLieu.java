@@ -7,6 +7,7 @@ import de10_donhangtructuyen.model.SanPham;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -60,15 +61,21 @@ public class KhoDuLieu implements Serializable {
     }
 
     public void luuDonHang(DonHang donHang) throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+        if (donHang == null) {
+            throw new DonHangException("Don hang khong duoc null");
+        }
+        donHangs.put(donHang.maDon(), donHang);
     }
 
     public Optional<DonHang> timDonHang(String maDon) {
-        throw new UnsupportedOperationException("Chua cai dat");
+        if (maDon == null || maDon.isBlank()) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(donHangs.get(maDon.trim()));
     }
 
     public Collection<DonHang> layTatCaDonHang() {
-        throw new UnsupportedOperationException("Chua cai dat");
+        return List.copyOf(donHangs.values());
     }
 
     public void luuTep(String duongDan) throws DonHangException {
