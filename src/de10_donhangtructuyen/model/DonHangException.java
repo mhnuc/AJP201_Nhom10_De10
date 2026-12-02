@@ -7,4 +7,8 @@ public class DonHangException extends Exception {
     public DonHangException(String thongDiep) {
         super(thongDiep);
     }
+
+    public DonHangException(String thongDiep, Throwable nguyenNhan) {
+        super(thongDiep, nguyenNhan);
+    }
 }
