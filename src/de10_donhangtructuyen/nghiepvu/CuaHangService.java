@@ -5,30 +5,77 @@ import de10_donhangtructuyen.model.DonHang;
 import de10_donhangtructuyen.model.DonHangException;
 import de10_donhangtructuyen.model.GioHang;
 import de10_donhangtructuyen.model.MaGiamGia;
+import de10_donhangtructuyen.model.MucGioHang;
 import de10_donhangtructuyen.model.PhuongThucThanhToan;
+import de10_donhangtructuyen.model.SanPham;
 import de10_donhangtructuyen.model.TrangThaiDon;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 // Phục vụ chức năng F01, F02, F03, F04, F05, F06, F09 (xử lý nghiệp vụ độc lập mạng)
 public class CuaHangService {
-    private KhoDuLieu khoDuLieu;
-    private ConcurrentHashMap<String, GioHang> gioHangTheoKhach;
+    private final KhoDuLieu khoDuLieu;
+    private final ConcurrentHashMap<String, GioHang> gioHangTheoKhach;
 
     public CuaHangService(KhoDuLieu khoDuLieu) {
-        throw new UnsupportedOperationException("Chua cai dat");
+        this.khoDuLieu = Objects.requireNonNull(khoDuLieu, "Kho du lieu khong duoc null");
+        this.gioHangTheoKhach = new ConcurrentHashMap<>();
     }
 
     public void themVaoGio(String maKhach, String maSp, int soLuong) throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+        String khachChuan = kiemTraMa(maKhach, "Ma khach hang khong duoc rong");
+        String spChuan = kiemTraMa(maSp, "Ma san pham khong duoc rong");
+        if (soLuong <= 0) {
+            throw new DonHangException("So luong them vao gio phai lon hon 0");
+        }
+
+        SanPham sp = khoDuLieu.timSanPham(spChuan)
+                .orElseThrow(() -> new DonHangException("Khong tim thay san pham: " + spChuan));
+
+        GioHang gio = layHoacTaoGio(khachChuan);
+        synchronized (gio) {
+            int daCoTrongGio = gio.getDanhSachMuc().stream()
+                    .filter(m -> m.maSp().equals(sp.getMaSp()))
+                    .mapToInt(MucGioHang::soLuong)
+                    .sum();
+            if (daCoTrongGio + soLuong > sp.getTonKho()) {
+                throw new DonHangException("So luong vuot qua ton kho hien tai: " + sp.getMaSp());
+            }
+            gio.themMuc(new MucGioHang(sp.getMaSp(), soLuong, sp.getGia()));
+        }
     }
 
     public GioHang xemGio(String maKhach) throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+        String khachChuan = kiemTraMa(maKhach, "Ma khach hang khong duoc rong");
+        return layHoacTaoGio(khachChuan);
     }
 
     public void xoaKhoiGio(String maKhach, String maSp) throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+        String khachChuan = kiemTraMa(maKhach, "Ma khach hang khong duoc rong");
+        String spChuan = kiemTraMa(maSp, "Ma san pham khong duoc rong");
+        GioHang gio = gioHangTheoKhach.get(khachChuan);
+        if (gio == null) {
+            throw new DonHangException("Khach hang chua co gio hang: " + khachChuan);
+        }
+        gio.xoaMuc(spChuan);
+    }
+
+    private GioHang layHoacTaoGio(String maKhachChuan) throws DonHangException {
+        GioHang gio = gioHangTheoKhach.get(maKhachChuan);
+        if (gio == null) {
+            GioHang gioMoi = new GioHang(maKhachChuan);
+            GioHang gioCu = gioHangTheoKhach.putIfAbsent(maKhachChuan, gioMoi);
+            gio = (gioCu != null) ? gioCu : gioMoi;
+        }
+        return gio;
+    }
+
+    private String kiemTraMa(String ma, String thongDiep) throws DonHangException {
+        if (ma == null || ma.isBlank()) {
+            throw new DonHangException(thongDiep);
+        }
+        return ma.trim();
     }
 
     public Optional<MaGiamGia> timMaGiamGia(String ma) {
