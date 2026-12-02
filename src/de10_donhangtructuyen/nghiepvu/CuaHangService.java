@@ -79,7 +79,17 @@ public class CuaHangService {
     }
 
     public Optional<MaGiamGia> timMaGiamGia(String ma) {
-        throw new UnsupportedOperationException("Chua cai dat");
+        return khoDuLieu.timMaGiamGia(ma)
+                .filter(MaGiamGia::conHieuLuc);
+    }
+
+    public double tinhTongSauGiam(double tamTinh, String maGiam) throws DonHangException {
+        if (tamTinh < 0) {
+            throw new DonHangException("Tong tien tam tinh khong duoc am");
+        }
+        return timMaGiamGia(maGiam)
+                .map(m -> m.apDungCho(tamTinh))
+                .orElse(tamTinh);
     }
 
     public DonHang datDon(String maKhach, String maGiam, PhuongThucThanhToan thanhToan)

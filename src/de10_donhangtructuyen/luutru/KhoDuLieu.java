@@ -43,11 +43,20 @@ public class KhoDuLieu implements Serializable {
     }
 
     public void themMaGiamGia(MaGiamGia maGiamGia) throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+        if (maGiamGia == null) {
+            throw new DonHangException("Ma giam gia khong duoc null");
+        }
+        if (maGiamGias.containsKey(maGiamGia.ma())) {
+            throw new DonHangException("Ma giam gia da ton tai: " + maGiamGia.ma());
+        }
+        maGiamGias.put(maGiamGia.ma(), maGiamGia);
     }
 
     public Optional<MaGiamGia> timMaGiamGia(String ma) {
-        throw new UnsupportedOperationException("Chua cai dat");
+        if (ma == null || ma.isBlank()) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(maGiamGias.get(ma.trim().toUpperCase()));
     }
 
     public void luuDonHang(DonHang donHang) throws DonHangException {
