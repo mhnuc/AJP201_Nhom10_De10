@@ -39,6 +39,24 @@ public class DichVuThongKe {
     }
 
     public Optional<String> sanPhamBanChayTuan(LocalDate ngayBatDauTuan) {
-        throw new UnsupportedOperationException("Chua cai dat");
+        Objects.requireNonNull(ngayBatDauTuan, "Ngay bat dau tuan khong duoc null");
+        LocalDate ngayKetThucTuan = ngayBatDauTuan.plusDays(7);
+        return khoDuLieu.layTatCaDonHang().stream()
+                .filter(don -> don.trangThai() == TrangThaiDon.DA_GIAO)
+                .filter(don -> {
+                    LocalDate ngay = don.ngayTao().toLocalDate();
+                    return !ngay.isBefore(ngayBatDauTuan) && ngay.isBefore(ngayKetThucTuan);
+                })
+                .flatMap(don -> don.danhSachMuc().stream())
+                .collect(Collectors.collectingAndThen(
+                        Collectors.groupingBy(
+                                MucGioHang::maSp,
+                                Collectors.summingInt(MucGioHang::soLuong)),
+                        tongTheoSp -> tongTheoSp.entrySet().stream()
+                                .sorted(Map.Entry.<String, Integer>comparingByValue()
+                                        .reversed()
+                                        .thenComparing(Map.Entry::getKey))
+                                .map(Map.Entry::getKey)
+                                .findFirst()));
     }
 }
