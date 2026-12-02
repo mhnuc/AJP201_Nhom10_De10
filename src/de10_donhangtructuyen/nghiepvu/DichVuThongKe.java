@@ -1,24 +1,41 @@
 package de10_donhangtructuyen.nghiepvu;
 
 import de10_donhangtructuyen.luutru.KhoDuLieu;
+import de10_donhangtructuyen.model.DonHang;
+import de10_donhangtructuyen.model.MucGioHang;
+import de10_donhangtructuyen.model.TrangThaiDon;
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 // Phục vụ chức năng F10, F12 (thống kê doanh thu và sản phẩm bán chạy bằng Streams)
 public class DichVuThongKe {
-    private KhoDuLieu khoDuLieu;
+    private final KhoDuLieu khoDuLieu;
 
     public DichVuThongKe(KhoDuLieu khoDuLieu) {
-        throw new UnsupportedOperationException("Chua cai dat");
+        this.khoDuLieu = Objects.requireNonNull(khoDuLieu, "Kho du lieu khong duoc null");
     }
 
     public Map<LocalDate, Double> doanhThuTheoNgay() {
-        throw new UnsupportedOperationException("Chua cai dat");
+        return khoDuLieu.layTatCaDonHang().stream()
+                .filter(don -> don.trangThai() != TrangThaiDon.DA_HUY)
+                .collect(Collectors.groupingBy(
+                        don -> don.ngayTao().toLocalDate(),
+                        TreeMap::new,
+                        Collectors.summingDouble(DonHang::tongTien)));
     }
 
     public Map<String, Double> doanhThuTheoSanPham() {
-        throw new UnsupportedOperationException("Chua cai dat");
+        return khoDuLieu.layTatCaDonHang().stream()
+                .filter(don -> don.trangThai() != TrangThaiDon.DA_HUY)
+                .flatMap(don -> don.danhSachMuc().stream())
+                .collect(Collectors.groupingBy(
+                        MucGioHang::maSp,
+                        TreeMap::new,
+                        Collectors.summingDouble(m -> m.donGia() * m.soLuong())));
     }
 
     public Optional<String> sanPhamBanChayTuan(LocalDate ngayBatDauTuan) {
