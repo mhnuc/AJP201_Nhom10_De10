@@ -6,6 +6,7 @@ import de10_donhangtructuyen.model.MaGiamGia;
 import de10_donhangtructuyen.model.SanPham;
 import java.io.Serializable;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -14,20 +15,31 @@ import java.util.concurrent.ConcurrentHashMap;
 public class KhoDuLieu implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    private Map<String, SanPham> sanPhams;
-    private ConcurrentHashMap<String, DonHang> donHangs;
-    private Map<String, MaGiamGia> maGiamGias;
+    private final Map<String, SanPham> sanPhams;
+    private final ConcurrentHashMap<String, DonHang> donHangs;
+    private final Map<String, MaGiamGia> maGiamGias;
 
     public KhoDuLieu() {
-        throw new UnsupportedOperationException("Chua cai dat");
+        this.sanPhams = new HashMap<>();
+        this.donHangs = new ConcurrentHashMap<>();
+        this.maGiamGias = new HashMap<>();
     }
 
     public void themSanPham(SanPham sp) throws DonHangException {
-        throw new UnsupportedOperationException("Chua cai dat");
+        if (sp == null) {
+            throw new DonHangException("San pham khong duoc null");
+        }
+        if (sanPhams.containsKey(sp.getMaSp())) {
+            throw new DonHangException("Ma san pham da ton tai: " + sp.getMaSp());
+        }
+        sanPhams.put(sp.getMaSp(), sp);
     }
 
     public Optional<SanPham> timSanPham(String maSp) {
-        throw new UnsupportedOperationException("Chua cai dat");
+        if (maSp == null || maSp.isBlank()) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(sanPhams.get(maSp.trim()));
     }
 
     public void themMaGiamGia(MaGiamGia maGiamGia) throws DonHangException {
