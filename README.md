@@ -30,11 +30,16 @@ Java/
 │           ├── TcpServer.java
 │           ├── ClientHandler.java
 │           └── TcpClient.java
+├── lib/
+│   └── junit-platform-console-standalone-1.14.5.jar
 ├── test/
+│   └── de10_donhangtructuyen/
+│       └── SetupMauTest.java
 ├── docs/
 │   ├── danh-sach-chuc-nang.md
 │   └── so-do/
 ├── data/
+├── kiemthu.bat
 └── README.md
 ```
 
@@ -62,4 +67,34 @@ java -cp bin de10_donhangtructuyen.mang.TcpServer
 
 ```powershell
 java -cp bin de10_donhangtructuyen.mang.TcpClient
+```
+
+## Lệnh biên dịch và chạy kiểm thử (JUnit 5)
+
+### Chạy tự động bằng một lệnh (`kiemthu.bat`)
+
+Tại thư mục gốc dự án (`Java/`), chạy:
+
+```powershell
+.\kiemthu.bat
+```
+
+*(Hoặc trong Command Prompt: `kiemthu.bat`.)*
+
+Tệp `kiemthu.bat` sẽ tự động xoá `bin/`, biên dịch lại toàn bộ `src/` và `test/` bằng Java 21, chạy toàn bộ kiểm thử JUnit 5 lặp lại **5 lần** (phù hợp đề đa luồng), in tổng kết `ĐẠT` / `HỎNG` cùng mã thoát tương ứng và lưu toàn bộ log ra `docs/ket-qua-kiem-thu.txt`.
+
+### Chạy thủ công từng bước
+
+1. **Biên dịch cả `src/` và `test/` (thêm `lib/` và `test/` vào classpath):**
+
+```powershell
+New-Item -ItemType Directory -Force -Path bin | Out-Null
+$files = Get-ChildItem -Path src, test -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+& "C:\Program Files\Java\jdk-26\bin\javac.exe" -encoding UTF-8 -cp "lib\junit-platform-console-standalone-1.14.5.jar;src;test" -d bin $files
+```
+
+2. **Chạy toàn bộ kiểm thử bằng JUnit 5:**
+
+```powershell
+& "C:\Program Files\Java\jdk-26\bin\java.exe" -jar "lib\junit-platform-console-standalone-1.14.5.jar" execute -cp "bin;lib\junit-platform-console-standalone-1.14.5.jar;test" --scan-class-path
 ```
