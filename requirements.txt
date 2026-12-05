@@ -1,0 +1,7 @@
+# Du an Java thuan (khong su dung Python/pip)
+# Yeu cau moi truong va thu vien de bien dich va chay lai du an:
+Java JDK >= 21
+JUnit 5 Platform Console Standalone 1.14.5 (da dong goi san tai: lib/junit-platform-console-standalone-1.14.5.jar)
+
+# Lenh chay kiem thu tu dong:
+.\kiemthu.bat
