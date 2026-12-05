@@ -35,14 +35,20 @@ public class ClientHandler implements Runnable {
         try (Socket s = socket;
              BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
              PrintWriter out = new PrintWriter(s.getOutputStream(), true)) {
+            String diaChiKhach = s.getRemoteSocketAddress() != null
+                    ? s.getRemoteSocketAddress().toString()
+                    : "khach";
+            System.out.println("[Server] Ket noi moi: " + diaChiKhach);
             String dong;
             while ((dong = in.readLine()) != null) {
                 String phanHoi = xuLyLenh(dong);
+                System.out.println("[Server] " + diaChiKhach + " | " + dong + " -> " + phanHoi);
                 out.println(phanHoi);
                 if ("THOAT".equalsIgnoreCase(dong.trim())) {
                     break;
                 }
             }
+            System.out.println("[Server] Dong ket noi: " + diaChiKhach);
         } catch (IOException e) {
             System.err.println("Loi ket noi khach: " + e.getMessage());
         }

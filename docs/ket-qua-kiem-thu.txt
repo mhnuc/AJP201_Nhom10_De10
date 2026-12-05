@@ -12,8 +12,26 @@ LAN CHAY 1 / 5
 
 Thanks for using JUnit! Support its development at https://junit.org/sponsoring
 
-May chu don hang dang lang nghe tai cong 55391
-May chu don hang dang lang nghe tai cong 55394
+May chu don hang dang lang nghe tai cong 54162
+[Server] Ket noi moi: /127.0.0.1:54163
+[Server] /127.0.0.1:54163 | GIO THEM KH01 SP01 2 -> OK|Da them SP01 x2
+[Server] /127.0.0.1:54163 | DAT KH01 - TIENMAT:200000 -> OK|DH-1|200000.0
+[Server] /127.0.0.1:54163 | THOAT -> OK|Tam biet
+[Server] Dong ket noi: /127.0.0.1:54163
+[Server] Ket noi moi: /127.0.0.1:54164
+[Server] /127.0.0.1:54164 | TRANGTHAI DH-1 -> OK|DH-1|CHO_XAC_NHAN
+[Server] Dong ket noi: /127.0.0.1:54164
+May chu don hang dang lang nghe tai cong 54165
+[Server] Ket noi moi: /127.0.0.1:54166
+[Server] Dong ket noi: /127.0.0.1:54166
+[Server] Ket noi moi: /127.0.0.1:54167
+[Server] Ket noi moi: /127.0.0.1:54168
+[Server] /127.0.0.1:54168 | GIO THEM KH1 SP01 1 -> OK|Da them SP01 x1
+[Server] /127.0.0.1:54167 | GIO THEM KH2 SP02 1 -> OK|Da them SP02 x1
+[Server] /127.0.0.1:54168 | DAT KH1 - CHUYENKHOAN:111222 -> OK|DH-1|100000.0
+[Server] /127.0.0.1:54167 | DAT KH2 - THETINDUNG:4321 -> OK|DH-2|50000.0
+[Server] Dong ket noi: /127.0.0.1:54168
+[Server] Dong ket noi: /127.0.0.1:54167
 ╷
 ├─ JUnit Platform Suite ✔
 ├─ JUnit Jupiter ✔
@@ -82,7 +100,7 @@ May chu don hang dang lang nghe tai cong 55394
 │     └─ chuyenTrangThaiDungThuTuVaHuyDonHopLe() ✔
 └─ JUnit Vintage ✔
 
-Test run finished after 405 ms
+Test run finished after 465 ms
 [        16 containers found      ]
 [         0 containers skipped    ]
 [        16 containers started    ]
@@ -104,8 +122,26 @@ LAN CHAY 2 / 5
 
 Thanks for using JUnit! Support its development at https://junit.org/sponsoring
 
-May chu don hang dang lang nghe tai cong 55402
-May chu don hang dang lang nghe tai cong 55405
+May chu don hang dang lang nghe tai cong 54174
+[Server] Ket noi moi: /127.0.0.1:54175
+[Server] /127.0.0.1:54175 | GIO THEM KH01 SP01 2 -> OK|Da them SP01 x2
+[Server] /127.0.0.1:54175 | DAT KH01 - TIENMAT:200000 -> OK|DH-1|200000.0
+[Server] /127.0.0.1:54175 | THOAT -> OK|Tam biet
+[Server] Dong ket noi: /127.0.0.1:54175
+[Server] Ket noi moi: /127.0.0.1:54176
+[Server] /127.0.0.1:54176 | TRANGTHAI DH-1 -> OK|DH-1|CHO_XAC_NHAN
+[Server] Dong ket noi: /127.0.0.1:54176
+May chu don hang dang lang nghe tai cong 54177
+[Server] Ket noi moi: /127.0.0.1:54178
+[Server] Dong ket noi: /127.0.0.1:54178
+[Server] Ket noi moi: /127.0.0.1:54179
+[Server] /127.0.0.1:54179 | GIO THEM KH1 SP01 1 -> OK|Da them SP01 x1
+[Server] Ket noi moi: /127.0.0.1:54180
+[Server] /127.0.0.1:54180 | GIO THEM KH2 SP02 1 -> OK|Da them SP02 x1
+[Server] /127.0.0.1:54179 | DAT KH1 - CHUYENKHOAN:111222 -> OK|DH-1|100000.0
+[Server] /127.0.0.1:54180 | DAT KH2 - THETINDUNG:4321 -> OK|DH-2|50000.0
+[Server] Dong ket noi: /127.0.0.1:54179
+[Server] Dong ket noi: /127.0.0.1:54180
 ╷
 ├─ JUnit Platform Suite ✔
 ├─ JUnit Jupiter ✔
@@ -174,7 +210,7 @@ May chu don hang dang lang nghe tai cong 55405
 │     └─ chuyenTrangThaiDungThuTuVaHuyDonHopLe() ✔
 └─ JUnit Vintage ✔
 
-Test run finished after 434 ms
+Test run finished after 421 ms
 [        16 containers found      ]
 [         0 containers skipped    ]
 [        16 containers started    ]
@@ -196,8 +232,26 @@ LAN CHAY 3 / 5
 
 Thanks for using JUnit! Support its development at https://junit.org/sponsoring
 
-May chu don hang dang lang nghe tai cong 55413
-May chu don hang dang lang nghe tai cong 55416
+May chu don hang dang lang nghe tai cong 57625
+[Server] Ket noi moi: /127.0.0.1:57626
+[Server] /127.0.0.1:57626 | GIO THEM KH01 SP01 2 -> OK|Da them SP01 x2
+[Server] /127.0.0.1:57626 | DAT KH01 - TIENMAT:200000 -> OK|DH-1|200000.0
+[Server] /127.0.0.1:57626 | THOAT -> OK|Tam biet
+[Server] Dong ket noi: /127.0.0.1:57626
+[Server] Ket noi moi: /127.0.0.1:57627
+[Server] /127.0.0.1:57627 | TRANGTHAI DH-1 -> OK|DH-1|CHO_XAC_NHAN
+[Server] Dong ket noi: /127.0.0.1:57627
+May chu don hang dang lang nghe tai cong 57628
+[Server] Ket noi moi: /127.0.0.1:57629
+[Server] Dong ket noi: /127.0.0.1:57629
+[Server] Ket noi moi: /127.0.0.1:57630
+[Server] Ket noi moi: /127.0.0.1:57631
+[Server] /127.0.0.1:57630 | GIO THEM KH1 SP01 1 -> OK|Da them SP01 x1
+[Server] /127.0.0.1:57631 | GIO THEM KH2 SP02 1 -> OK|Da them SP02 x1
+[Server] /127.0.0.1:57630 | DAT KH1 - CHUYENKHOAN:111222 -> OK|DH-1|100000.0
+[Server] /127.0.0.1:57631 | DAT KH2 - THETINDUNG:4321 -> OK|DH-2|50000.0
+[Server] Dong ket noi: /127.0.0.1:57630
+[Server] Dong ket noi: /127.0.0.1:57631
 ╷
 ├─ JUnit Platform Suite ✔
 ├─ JUnit Jupiter ✔
@@ -266,7 +320,7 @@ May chu don hang dang lang nghe tai cong 55416
 │     └─ chuyenTrangThaiDungThuTuVaHuyDonHopLe() ✔
 └─ JUnit Vintage ✔
 
-Test run finished after 404 ms
+Test run finished after 462 ms
 [        16 containers found      ]
 [         0 containers skipped    ]
 [        16 containers started    ]
@@ -288,4 +342,219 @@ LAN CHAY 4 / 5
 
 Thanks for using JUnit! Support its development at https://junit.org/sponsoring
 
-^C
+May chu don hang dang lang nghe tai cong 54860
+[Server] Ket noi moi: /127.0.0.1:54861
+[Server] /127.0.0.1:54861 | GIO THEM KH01 SP01 2 -> OK|Da them SP01 x2
+[Server] /127.0.0.1:54861 | DAT KH01 - TIENMAT:200000 -> OK|DH-1|200000.0
+[Server] /127.0.0.1:54861 | THOAT -> OK|Tam biet
+[Server] Dong ket noi: /127.0.0.1:54861
+[Server] Ket noi moi: /127.0.0.1:54862
+[Server] /127.0.0.1:54862 | TRANGTHAI DH-1 -> OK|DH-1|CHO_XAC_NHAN
+[Server] Dong ket noi: /127.0.0.1:54862
+May chu don hang dang lang nghe tai cong 54863
+[Server] Ket noi moi: /127.0.0.1:54864
+[Server] Dong ket noi: /127.0.0.1:54864
+[Server] Ket noi moi: /127.0.0.1:54865
+[Server] /127.0.0.1:54865 | GIO THEM KH1 SP01 1 -> OK|Da them SP01 x1
+[Server] Ket noi moi: /127.0.0.1:54866
+[Server] /127.0.0.1:54865 | DAT KH1 - CHUYENKHOAN:111222 -> OK|DH-1|100000.0
+[Server] /127.0.0.1:54866 | GIO THEM KH2 SP02 1 -> OK|Da them SP02 x1
+[Server] Dong ket noi: /127.0.0.1:54865
+[Server] /127.0.0.1:54866 | DAT KH2 - THETINDUNG:4321 -> OK|DH-2|50000.0
+[Server] Dong ket noi: /127.0.0.1:54866
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  ├─ LuuNapDuLieuTepTest ✔
+│  │  ├─ napTepChuaTonTaiKhiChayLanDauTraVeKhoRong() ✔
+│  │  ├─ luuVaNapDuLieuSanPhamDonHangMaGiamGiaThanhCong() ✔
+│  │  ├─ napTepHongHoacLechSerialVersionUidNemNgoaiLe() ✔
+│  │  └─ loiIoKhiDocHoacGhiVaDuongDanRongNemNgoaiLe() ✔
+│  ├─ LuongNenTrangThaiTest ✔
+│  │  ├─ luongNenChayDinhKyAnToanKhiDocDongThoiVaDungSach() ✔
+│  │  ├─ capNhatTuDongChuyenTrangThaiDungThuTuVaBoQuaDonDaHuyDaGiao() ✔
+│  │  └─ thamSoKhoiTaoLuongNenKhongHopLeNemNgoaiLe() ✔
+│  ├─ ThanhToanTest ✔
+│  │  ├─ xacNhanThanhToanHopLeChoCaBaPhuongThuc() ✔
+│  │  ├─ tienMatDuaThieuSoVoiTongCanTraNemNgoaiLe() ✔
+│  │  ├─ phuongThucNullHoacSoTienCanTraKhongDuongNemNgoaiLe() ✔
+│  │  └─ thieuHoacSaiThongTinThanhToanNemNgoaiLe() ✔
+│  ├─ SanPhamBanChayTuanTest ✔
+│  │  ├─ nhieuSanPhamDongHangSoLuongBanChonThuTuOnDinh() ✔
+│  │  ├─ khongCoSanPhamPhuHopNgoaiPhamViTuanVaThamSoNull() ✔
+│  │  ├─ tuanChuaCoDonHoanTatTraVeOptionalRong() ✔
+│  │  └─ timSanPhamBanChayNhatTrongTuanChinhXac() ✔
+│  ├─ SanPhamVaDanhMucTest ✔
+│  │  ├─ truVaCongTonKhoDungSoLuongVaKiemTraBien() ✔
+│  │  ├─ tonKhoBangKhongVanTaoDuocNhungKhongTruDuoc() ✔
+│  │  ├─ timSanPhamKhongTonTaiTraVeOptionalRong() ✔
+│  │  ├─ taoSanPhamVaThemVaoKhoThanhCong() ✔
+│  │  ├─ themSanPhamTrungMaHoacNullNemNgoaiLe() ✔
+│  │  └─ taoSanPhamKhongHopLeNemNgoaiLe() ✔
+│  ├─ TcpClientTest ✔
+│  │  ├─ mayChuChuaKhoiDongHoacMatKetNoiGiuaChungNemNgoaiLe() ✔
+│  │  ├─ thamSoKhoiTaoHoacLenhRongKhongHopLeNemNgoaiLe() ✔
+│  │  └─ guiNhieuLenhVaBoQuaDongTrongQuaTcpServer() ✔
+│  ├─ ThongKeDoanhThuTest ✔
+│  │  ├─ thongKeDoanhThuTheoNgayVaTheoSanPhamChinhXacVaBoQuaDonHuy() ✔
+│  │  ├─ khoiTaoVoiKhoNullNemNgoaiLe() ✔
+│  │  └─ chuaCoDonHangTraVeMapRong() ✔
+│  ├─ TcpServerVaGiaoThucTest ✔
+│  │  ├─ xuLyLenhGioDatVaTrangThaiDungGiaoThuc() ✔
+│  │  ├─ mayChuTcpPhucVuNhieuMayKhachDongThoiVaChiuDuocNgatKetNoiDotNgot() ✔
+│  │  └─ lenhSaiCuPhapThieuThamSoHoacRongTraVeLoi() ✔
+│  ├─ SetupMauTest ✔
+│  │  ├─ kiemTraTrangThaiDonMacDinh() ✔
+│  │  └─ kiemTraKhoiTaoNgoaiLeNghiepVu() ✔
+│  ├─ GioHangTest ✔
+│  │  ├─ themSanPhamVaoGioCongDonVaTinhTamTinh() ✔
+│  │  ├─ xemGioRongKhiKhachChuaThemSanPham() ✔
+│  │  ├─ xoaSanPhamKhoiGioVaTruongHopChuaCoTrongGio() ✔
+│  │  ├─ themSoLuongKhongDuongHoacVuotTonNemNgoaiLe() ✔
+│  │  └─ sanPhamKhongTonTaiHoacThamSoRongNemNgoaiLe() ✔
+│  ├─ DatDonDongThoiTest ✔
+│  │  ├─ gioRongHoacChuaCoGioKhongTheDatDon() ✔
+│  │  ├─ thanhToanSaiHoacMaKhachRongKhongTruTonVaGiuNguyenGio() ✔
+│  │  ├─ nhieuKhachDatCungLucKhiTonChiDuChoMotHoacVaiDonKhongLamAmTon() ✔
+│  │  ├─ donNhieuSanPhamMotSanPhamThieuTonKhongTruTonSanPhamConLai() ✔
+│  │  └─ datDonHopLeCoMaGiamGiaTruTonVaXoaTrangGio() ✔
+│  ├─ MaGiamGiaTest ✔
+│  │  ├─ timVaApDungMaGiamGiaHopLeThanhCong() ✔
+│  │  ├─ giamToiDaKhongAmVaKiemTraBienKhoiTao() ✔
+│  │  ├─ maKhongTonTaiHoacRongNullTraVeOptionalRongVaKhongGiam() ✔
+│  │  └─ maHetHieuLucKhongDuocApDung() ✔
+│  └─ DonHangVaTrangThaiTest ✔
+│     ├─ chuyenTrangThaiNhayCocNguocThuTuHoacNullBiTuChoi() ✔
+│     ├─ traCuuHoacChuyenTrangThaiDonKhongTonTaiNemNgoaiLe() ✔
+│     ├─ luuDonNullHoacKhoiTaoDonHangSaiNemNgoaiLe() ✔
+│     └─ chuyenTrangThaiDungThuTuVaHuyDonHopLe() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 437 ms
+[        16 containers found      ]
+[         0 containers skipped    ]
+[        16 containers started    ]
+[         0 containers aborted    ]
+[        16 containers successful ]
+[         0 containers failed     ]
+[        50 tests found           ]
+[         0 tests skipped         ]
+[        50 tests started         ]
+[         0 tests aborted         ]
+[        50 tests successful      ]
+[         0 tests failed          ]
+
+[Ket qua lan 4/5]: DAT
+
+------------------------------------------------------------
+LAN CHAY 5 / 5
+------------------------------------------------------------
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+May chu don hang dang lang nghe tai cong 54871
+[Server] Ket noi moi: /127.0.0.1:54872
+[Server] /127.0.0.1:54872 | GIO THEM KH01 SP01 2 -> OK|Da them SP01 x2
+[Server] /127.0.0.1:54872 | DAT KH01 - TIENMAT:200000 -> OK|DH-1|200000.0
+[Server] /127.0.0.1:54872 | THOAT -> OK|Tam biet
+[Server] Dong ket noi: /127.0.0.1:54872
+[Server] Ket noi moi: /127.0.0.1:54873
+[Server] /127.0.0.1:54873 | TRANGTHAI DH-1 -> OK|DH-1|CHO_XAC_NHAN
+[Server] Dong ket noi: /127.0.0.1:54873
+May chu don hang dang lang nghe tai cong 54874
+[Server] Ket noi moi: /127.0.0.1:54875
+[Server] Dong ket noi: /127.0.0.1:54875
+[Server] Ket noi moi: /127.0.0.1:54876
+[Server] /127.0.0.1:54876 | GIO THEM KH1 SP01 1 -> OK|Da them SP01 x1
+[Server] Ket noi moi: /127.0.0.1:54877
+[Server] /127.0.0.1:54877 | GIO THEM KH2 SP02 1 -> OK|Da them SP02 x1
+[Server] /127.0.0.1:54876 | DAT KH1 - CHUYENKHOAN:111222 -> OK|DH-1|100000.0
+[Server] /127.0.0.1:54877 | DAT KH2 - THETINDUNG:4321 -> OK|DH-2|50000.0
+[Server] Dong ket noi: /127.0.0.1:54876
+[Server] Dong ket noi: /127.0.0.1:54877
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  ├─ LuuNapDuLieuTepTest ✔
+│  │  ├─ napTepChuaTonTaiKhiChayLanDauTraVeKhoRong() ✔
+│  │  ├─ luuVaNapDuLieuSanPhamDonHangMaGiamGiaThanhCong() ✔
+│  │  ├─ napTepHongHoacLechSerialVersionUidNemNgoaiLe() ✔
+│  │  └─ loiIoKhiDocHoacGhiVaDuongDanRongNemNgoaiLe() ✔
+│  ├─ LuongNenTrangThaiTest ✔
+│  │  ├─ luongNenChayDinhKyAnToanKhiDocDongThoiVaDungSach() ✔
+│  │  ├─ capNhatTuDongChuyenTrangThaiDungThuTuVaBoQuaDonDaHuyDaGiao() ✔
+│  │  └─ thamSoKhoiTaoLuongNenKhongHopLeNemNgoaiLe() ✔
+│  ├─ ThanhToanTest ✔
+│  │  ├─ xacNhanThanhToanHopLeChoCaBaPhuongThuc() ✔
+│  │  ├─ tienMatDuaThieuSoVoiTongCanTraNemNgoaiLe() ✔
+│  │  ├─ phuongThucNullHoacSoTienCanTraKhongDuongNemNgoaiLe() ✔
+│  │  └─ thieuHoacSaiThongTinThanhToanNemNgoaiLe() ✔
+│  ├─ SanPhamBanChayTuanTest ✔
+│  │  ├─ nhieuSanPhamDongHangSoLuongBanChonThuTuOnDinh() ✔
+│  │  ├─ khongCoSanPhamPhuHopNgoaiPhamViTuanVaThamSoNull() ✔
+│  │  ├─ tuanChuaCoDonHoanTatTraVeOptionalRong() ✔
+│  │  └─ timSanPhamBanChayNhatTrongTuanChinhXac() ✔
+│  ├─ SanPhamVaDanhMucTest ✔
+│  │  ├─ truVaCongTonKhoDungSoLuongVaKiemTraBien() ✔
+│  │  ├─ tonKhoBangKhongVanTaoDuocNhungKhongTruDuoc() ✔
+│  │  ├─ timSanPhamKhongTonTaiTraVeOptionalRong() ✔
+│  │  ├─ taoSanPhamVaThemVaoKhoThanhCong() ✔
+│  │  ├─ themSanPhamTrungMaHoacNullNemNgoaiLe() ✔
+│  │  └─ taoSanPhamKhongHopLeNemNgoaiLe() ✔
+│  ├─ TcpClientTest ✔
+│  │  ├─ mayChuChuaKhoiDongHoacMatKetNoiGiuaChungNemNgoaiLe() ✔
+│  │  ├─ thamSoKhoiTaoHoacLenhRongKhongHopLeNemNgoaiLe() ✔
+│  │  └─ guiNhieuLenhVaBoQuaDongTrongQuaTcpServer() ✔
+│  ├─ ThongKeDoanhThuTest ✔
+│  │  ├─ thongKeDoanhThuTheoNgayVaTheoSanPhamChinhXacVaBoQuaDonHuy() ✔
+│  │  ├─ khoiTaoVoiKhoNullNemNgoaiLe() ✔
+│  │  └─ chuaCoDonHangTraVeMapRong() ✔
+│  ├─ TcpServerVaGiaoThucTest ✔
+│  │  ├─ xuLyLenhGioDatVaTrangThaiDungGiaoThuc() ✔
+│  │  ├─ mayChuTcpPhucVuNhieuMayKhachDongThoiVaChiuDuocNgatKetNoiDotNgot() ✔
+│  │  └─ lenhSaiCuPhapThieuThamSoHoacRongTraVeLoi() ✔
+│  ├─ SetupMauTest ✔
+│  │  ├─ kiemTraTrangThaiDonMacDinh() ✔
+│  │  └─ kiemTraKhoiTaoNgoaiLeNghiepVu() ✔
+│  ├─ GioHangTest ✔
+│  │  ├─ themSanPhamVaoGioCongDonVaTinhTamTinh() ✔
+│  │  ├─ xemGioRongKhiKhachChuaThemSanPham() ✔
+│  │  ├─ xoaSanPhamKhoiGioVaTruongHopChuaCoTrongGio() ✔
+│  │  ├─ themSoLuongKhongDuongHoacVuotTonNemNgoaiLe() ✔
+│  │  └─ sanPhamKhongTonTaiHoacThamSoRongNemNgoaiLe() ✔
+│  ├─ DatDonDongThoiTest ✔
+│  │  ├─ gioRongHoacChuaCoGioKhongTheDatDon() ✔
+│  │  ├─ thanhToanSaiHoacMaKhachRongKhongTruTonVaGiuNguyenGio() ✔
+│  │  ├─ nhieuKhachDatCungLucKhiTonChiDuChoMotHoacVaiDonKhongLamAmTon() ✔
+│  │  ├─ donNhieuSanPhamMotSanPhamThieuTonKhongTruTonSanPhamConLai() ✔
+│  │  └─ datDonHopLeCoMaGiamGiaTruTonVaXoaTrangGio() ✔
+│  ├─ MaGiamGiaTest ✔
+│  │  ├─ timVaApDungMaGiamGiaHopLeThanhCong() ✔
+│  │  ├─ giamToiDaKhongAmVaKiemTraBienKhoiTao() ✔
+│  │  ├─ maKhongTonTaiHoacRongNullTraVeOptionalRongVaKhongGiam() ✔
+│  │  └─ maHetHieuLucKhongDuocApDung() ✔
+│  └─ DonHangVaTrangThaiTest ✔
+│     ├─ chuyenTrangThaiNhayCocNguocThuTuHoacNullBiTuChoi() ✔
+│     ├─ traCuuHoacChuyenTrangThaiDonKhongTonTaiNemNgoaiLe() ✔
+│     ├─ luuDonNullHoacKhoiTaoDonHangSaiNemNgoaiLe() ✔
+│     └─ chuyenTrangThaiDungThuTuVaHuyDonHopLe() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 447 ms
+[        16 containers found      ]
+[         0 containers skipped    ]
+[        16 containers started    ]
+[         0 containers aborted    ]
+[        16 containers successful ]
+[         0 containers failed     ]
+[        50 tests found           ]
+[         0 tests skipped         ]
+[        50 tests started         ]
+[         0 tests aborted         ]
+[        50 tests successful      ]
+[         0 tests failed          ]
+
+[Ket qua lan 5/5]: DAT
+
+============================================================
+ĐẠT
